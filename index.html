@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Applied AI & Research Learning Portfolio</title>
+    <meta name="description" content="Selected applied AI, research learning, and public communication case studies.">
+    <style>
+      :root {
+        --ink: #1c2024;
+        --muted: #5f6872;
+        --line: #d6dde3;
+        --paper: #fbfcfb;
+        --wash: #eef5f2;
+        --blue: #255a7b;
+        --green: #276657;
+        --rust: #a44f32;
+        --gold: #b98524;
+        --shadow: 0 18px 44px rgba(28, 32, 36, 0.11);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Avenir Next", "Gill Sans", "Helvetica Neue", sans-serif;
+        line-height: 1.55;
+      }
+
+      a {
+        color: var(--blue);
+      }
+
+      .page {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 42px 28px 72px;
+      }
+
+      header {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.6fr);
+        gap: 44px;
+        align-items: end;
+        min-height: 430px;
+        padding: 34px 0 52px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        color: var(--green);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3rem, 8vw, 6.6rem);
+        line-height: 0.92;
+        letter-spacing: 0;
+        max-width: 860px;
+        margin: 0;
+      }
+
+      .intro {
+        font-size: 1.16rem;
+        color: #2e343a;
+        max-width: 720px;
+        margin: 28px 0 0;
+      }
+
+      .stats {
+        display: grid;
+        gap: 14px;
+        border-left: 4px solid var(--rust);
+        padding-left: 22px;
+      }
+
+      .stat {
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat strong {
+        display: block;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2.1rem;
+        line-height: 1;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 20px 0 10px;
+      }
+
+      nav a {
+        border: 1px solid var(--line);
+        color: var(--ink);
+        text-decoration: none;
+        padding: 7px 11px;
+        font-size: 0.88rem;
+        background: #fff;
+      }
+
+      section {
+        padding: 58px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      .number {
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--rust);
+        font-size: 3.1rem;
+        line-height: 1;
+      }
+
+      h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 4vw, 3.6rem);
+        line-height: 1;
+        letter-spacing: 0;
+        margin: 0 0 14px;
+      }
+
+      h3 {
+        font-size: 0.86rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--green);
+        margin: 0 0 10px;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+
+      .case-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(340px, 1.08fr);
+        gap: 36px;
+        align-items: start;
+      }
+
+      .copy {
+        font-size: 1.04rem;
+      }
+
+      .copy p {
+        margin: 0 0 16px;
+      }
+
+      .criteria {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0 0;
+      }
+
+      .criteria span {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #35414a;
+        padding: 6px 9px;
+        font-size: 0.82rem;
+      }
+
+      .figures {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+      }
+
+      figure {
+        margin: 0;
+        background: #fff;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+
+      figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+        background: var(--wash);
+      }
+
+      .figures.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .figures.one {
+        grid-template-columns: 1fr;
+      }
+
+      figcaption {
+        padding: 10px 12px 12px;
+        color: #3b444c;
+        font-size: 0.84rem;
+      }
+
+      .single-column {
+        max-width: 850px;
+        margin-left: 112px;
+      }
+
+      .background-box {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.42fr);
+        gap: 36px;
+        align-items: start;
+        background: var(--wash);
+        border-top: 5px solid var(--green);
+        padding: 30px;
+      }
+
+      .background-box p {
+        margin: 0 0 12px;
+      }
+
+      .linkline {
+        margin-top: 20px;
+        font-size: 0.94rem;
+      }
+
+      footer {
+        padding: 28px 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 900px) {
+        header,
+        .case-grid,
+        .background-box {
+          grid-template-columns: 1fr;
+        }
+
+        header {
+          min-height: auto;
+        }
+
+        .figures {
+          grid-template-columns: 1fr;
+        }
+
+        .section-head {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+        .single-column {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <div>
+          <div class="eyebrow">Applied AI, research learning & public communication</div>
+          <h1>Applied AI for research learning.</h1>
+          <p class="intro">
+            I am a PhD candidate in linguistics, working in psycho- and neurolinguistics, who builds learning measures and evaluates AI-supported research workflows. This page translates selected Chinese-language public writing into a concise portfolio for readers interested in how people learn with AI. Across three years, the broader RedNote account reached 26.3K followers and 179K+ likes and saves.
+          </p>
+        </div>
+        <aside class="stats" aria-label="Portfolio metrics">
+          <div class="stat">
+            <strong>5</strong>
+            <span>applied AI case studies</span>
+          </div>
+          <div class="stat">
+            <strong>26.3K</strong>
+            <span>followers on RedNote</span>
+          </div>
+          <div class="stat">
+            <strong>179K+</strong>
+            <span>likes and saves over three years</span>
+          </div>
+        </aside>
+      </header>
+
+      <nav aria-label="Case study navigation">
+        <a href="#agents">Deep-research agent evaluation</a>
+        <a href="#curriculum">Self-study curriculum</a>
+        <a href="#deep-prompts">Deep-research prompting</a>
+        <a href="#scaffold">Research-paper scaffold</a>
+        <a href="#ppt">Hierarchical learning materials</a>
+        <a href="#academic">Academic background</a>
+      </nav>
+
+      <section id="agents">
+        <div class="section-head">
+          <div class="number">01</div>
+          <div>
+            <h2>Comparing four deep-research agents</h2>
+            <div class="meta">Most detailed case. Original post metric: approximately 63.6K views.</div>
+          </div>
+        </div>
+        <div class="case-grid">
+          <div class="copy">
+            <h3>What I Evaluated</h3>
+            <p>
+              I compared Gemini, Claude, ChatGPT, and Kimi as deep-research agents for doctoral-level learning. The evaluation used two conditions: a long-context, personalized task grounded in my profile as a sign language and neurolinguistics PhD student entering computational neuroscience, and a short-context, open-ended task that removed personal details to test each system's independent framing ability.
+            </p>
+            <p>
+              I compared the systems across instruction-following, pre-search clarification, structure and logic, depth and accuracy, critical insight, source quality, and usability. A few patterns stood out. Gemini produced the most expansive reports and the clearest narrative structure. Claude was concise and had the strongest academic citations. Kimi's visual report was easy to scan, which was helpful for ADHD readers, though its logic was sometimes looser. ChatGPT was stable but less distinctive and showed weaker source transparency in this comparison.
+            </p>
+            <p class="linkline">Original post (Chinese): <a href="https://www.xiaohongshu.com/discovery/item/68709ed50000000013011c90?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABHiY2YzlNo0tO1XP0-ZUcQ4HVO1BOu0SXSIO-M5fMW_8=&amp;xsec_source=pc_share">RedNote link</a></p>
+            <div class="criteria" aria-label="Evaluation criteria">
+              <span>Instruction-following</span>
+              <span>Structure</span>
+              <span>Depth</span>
+              <span>Critical insight</span>
+              <span>Source quality</span>
+              <span>Usability</span>
+            </div>
+          </div>
+          <div class="figures">
+            <figure>
+              <img src="assets/deep-research-task-phase.jpg" alt="Comparison table of four deep-research agents during task execution">
+              <figcaption>Task-execution comparison: clarification behavior, search process, attachment handling, and report format.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/deep-research-logic-depth.jpg" alt="Comparison table evaluating logic and depth of four AI research reports">
+              <figcaption>Report evaluation: structure, logic, depth, and accuracy across Gemini, Claude, ChatGPT, and Kimi.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/deep-research-critical-sources.jpg" alt="Comparison table evaluating critical insight and source reliability">
+              <figcaption>Evidence-quality evaluation: critical insight, citation reliability, and source traceability.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="curriculum">
+        <div class="section-head">
+          <div class="number">02</div>
+          <div>
+            <h2>Building an AI-supported self-study curriculum</h2>
+            <div class="meta">Original post metric: approximately 34.8K views; highest saves among the documented posts.</div>
+          </div>
+        </div>
+        <div class="case-grid">
+          <div class="copy">
+            <h3>Learning Workflow</h3>
+            <p>
+              This case translated a vague self-study goal into a structured, sequenced study plan. The prompt asked the model to combine the learner's background, time budget, available days, target book structure, and topic priorities. The result included daily objectives, key concepts for self-testing, review days, and a reading calendar.
+            </p>
+            <p>
+              I also noted where the model was unreliable. Its suggested extended readings were often fabricated or unusable, so I separated reliable uses from unreliable ones: planning, sequencing, and self-test generation were useful; unsourced reading recommendations needed verification or removal. This turned the post from a prompt tip into a practical rule about what to hand to AI and what to keep learner-controlled.
+            </p>
+            <p class="linkline">Original post (Chinese): <a href="https://www.xiaohongshu.com/discovery/item/653e06040000000004038a6c?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABulfLQRP4vCKCrI4nzF2m37zm3fpsmKYMU45vpMsFwO8=&amp;xsec_source=pc_share">RedNote link</a></p>
+          </div>
+          <div class="figures">
+            <figure>
+              <img src="assets/self-study-prompt-input.jpg" alt="Prompt template paired with a book table of contents">
+              <figcaption>Prompt input: learner background, time constraints, book structure, and priority topics.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/self-study-plan-output.jpg" alt="ChatGPT-generated MEG study plan table with daily goals">
+              <figcaption>Generated study plan: daily pages, topics, objectives, and self-test concepts for learning MEG.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/self-study-framing.jpg" alt="Chinese screenshot framing ChatGPT as a self-study planning tool">
+              <figcaption>Workflow framing: planning, tutoring, article summarization, self-testing, and gap-finding as distinct learning functions.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="deep-prompts">
+        <div class="section-head">
+          <div class="number">03</div>
+          <div>
+            <h2>Prompting AI Deep Research as a learning workflow</h2>
+            <div class="meta">Original post metric: approximately 10.1K views; prompt framework later extended in the literature workflow post.</div>
+          </div>
+        </div>
+        <div class="case-grid">
+          <div class="copy">
+            <h3>Prompt as Measurement Instrument</h3>
+            <p>
+              This case focused on how to write prompts that make deep-research systems useful for academic learning. I separated three recurring use cases: filling gaps inside a familiar research area, entering a new or cross-disciplinary field, and exploring possible research directions. For each, the prompt needs different constraints: specific search targets for gap-filling, background calibration for field entry, and comparative synthesis for research-direction exploration.
+            </p>
+            <p>
+              The field-entry template is a reusable structure for getting better research output from AI. It asks the AI to map terminology, research questions, methods, evidence patterns, unresolved problems, and beginner resources, while specifying the learner's background, source materials, difficulties, target audience, output length, and success criteria. The desired output is a structured document that helps a learner explain the field, evaluate methods, and identify open questions.
+            </p>
+            <p class="linkline">Original post (Chinese): <a href="https://www.xiaohongshu.com/discovery/item/68f6eaff0000000003019fa5?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABSZAcYEFUVD7lvZBCIPTWPGEzsYBTh368F_GQO3A9gzI=&amp;xsec_source=pc_share">RedNote link</a></p>
+          </div>
+          <div class="figures two">
+            <figure>
+              <img src="assets/deep-research-use-cases.jpg" alt="Laptop screenshot listing three AI Deep Research use cases">
+              <figcaption>Three use cases: gap-filling, field entry, and research-direction exploration.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/deep-research-google-doc.jpg" alt="Gemini deep research report exported into Google Docs">
+              <figcaption>Deep-research output: a structured, source-backed field guide exported into Google Docs.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="scaffold">
+        <div class="section-head">
+          <div class="number">04</div>
+          <div>
+            <h2>A reusable scaffold for learning from research papers</h2>
+            <div class="meta">Original post metric: approximately 7.6K views.</div>
+          </div>
+        </div>
+        <div class="case-grid">
+          <div class="copy">
+            <h3>From Article to Understanding</h3>
+            <p>
+              I built a three-stage scaffold for using AI to understand an unfamiliar research paper: first, identify prerequisite concepts and background; second, reconstruct the paper's logic through research background, question, method, results, and contribution; third, generate self-test questions and targeted further-reading directions. The scaffold treats AI as an interactive tutor, while requiring the learner to ask for mechanisms, examples, methods, and limitations until the explanation becomes usable.
+            </p>
+            <p>
+              This matters because it goes past summarizing. The learner has to specify what they do not know, request explanations at the right level, test their own understanding, and refine reading recommendations when the first answer is too broad or misaligned.
+            </p>
+            <p class="linkline">Original post (Chinese): <a href="https://www.xiaohongshu.com/discovery/item/6540b77a000000002202e09a?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABNiz4bzGeRxk_sd1Lm-dYh0TDGJlICKrcdb8vSq7Zv04=&amp;xsec_source=pc_share">RedNote link</a></p>
+          </div>
+          <div class="figures two">
+            <figure>
+              <img src="assets/research-reading-three-stage.jpg" alt="Three-stage Chinese slide for learning a research topic with ChatGPT">
+              <figcaption>Three-stage paper-reading scaffold: concepts, paper logic, self-test, and further reading.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/research-reading-prompt-template.jpg" alt="Detailed Chinese-English prompt template for reading difficult research papers">
+              <figcaption>Reusable prompt template: teacher role, method details, replication questions, and self-testing.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="ppt">
+        <div class="section-head">
+          <div class="number">05</div>
+          <div>
+            <h2>Hierarchical learning materials for dense research</h2>
+            <div class="meta">Supporting case. Original post metric: approximately 21.9K views.</div>
+          </div>
+        </div>
+        <div class="case-grid">
+          <div class="copy">
+            <h3>Structured Materials</h3>
+            <p>
+              I tested AI-generated presentation workflows for research learning: turning multiple review papers or a single empirical article into structured slide decks. The central question was whether an AI system could preserve evidence and hierarchy while reducing the cognitive load of dense linear text. I tested use cases including literature presentations, self-learning materials for a new field, and close reading of a specific empirical paper.
+            </p>
+            <p>
+              The strongest outputs reorganized scattered claims, methods, debates, and evidence into layered sections with clear headings, visual grouping, and method-level decomposition. I framed this as especially useful for learners who need visible structure before details become comprehensible.
+            </p>
+            <p class="linkline">Original post (Chinese): <a href="https://www.xiaohongshu.com/discovery/item/69783f5d0000000022023b75?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABFr02gxM9guj53W8J0HRLiZFQo0OrsHeenJSGey2UMTM=&amp;xsec_source=pc_share">RedNote link</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="academic">
+        <div class="background-box">
+          <div>
+            <h2>Academic background</h2>
+            <p>
+              I am a PhD candidate in linguistics at the University of Washington, working in psycho- and neurolinguistics. My research asks how the timing of early language experience shapes later learning, focusing on deaf signers who acquired a first language later than usual. I use behavioral, neuroimaging (MEG), and statistical-learning methods, adapting established experimental paradigms to populations and questions where standardized measures are limited.
+            </p>
+            <p>
+              A common thread across these studies is distinguishing surface task performance from transferable learning and automatic processing. I design and pilot experimental tasks, define annotation criteria and check interrater reliability, analyze behavioral and neural data, and combine qualitative and quantitative evidence. My published and current work covers sign language structure, late first-language acquisition, and automatic neural processing of signs.
+            </p>
+          </div>
+          <div>
+            <h3>Links</h3>
+            <p>CV: <a href="https://docs.google.com/document/d/18Ox7EMrkiygyHoaor3oyDq-TLA1PEzo8/edit?usp=sharing&amp;ouid=111962920975697709579&amp;rtpof=true&amp;sd=true">Google Docs</a></p>
+            <p>LinkedIn: <a href="https://www.linkedin.com/in/yuting-zhang-207848343">linkedin.com/in/yuting-zhang-207848343</a></p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Portfolio draft prepared from Chinese RedNote source posts, image notes, and documented metrics.
+      </footer>
+    </main>
+  </body>
+</html>
